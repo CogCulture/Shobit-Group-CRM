@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sobti channel partner CRM prototype</title>
+<meta name="claude:search" content="Clickable phase 1 prototype of a real-estate channel partner CRM. Channel partners register, site guides log client visits by mobile number, and admins see approvals, clients, conflicts and partner conversion. A 90-day partner lock and 30-day active status run live, with a demo clock to move the date forward. Navy, brass and cream styling. Sample data only.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#f6f3ee;--cream:#f4ece2;--ink:#191614;--mute:#5f5a55;--line:#e2dbd1;--blue:#031641;--field:#031641;--brass:#b88a4f;--brasst:#83592a;--tint:#f4ece2;--red:#9c2f1c;--redbg:#f9e6e0;--green:#23603f;--greenbg:#e3f0e8;--serif:Cormorant,"Cormorant Garamond",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}h1{font:500 clamp(36px,4.4vw,52px)/1.02 var(--serif);letter-spacing:-.025em;text-wrap:balance}h2{font:600 27px/1.12 var(--serif);letter-spacing:-.01em}h3{font-size:16px;font-weight:600}h1,h2{font-variant-numeric:lining-nums}
+.w{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}.scroll{overflow-x:auto}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.demo{background:var(--cream);font-size:14px;border-bottom:1px solid var(--line)}.demo .w{display:flex;flex-wrap:wrap;gap:0 6px;align-items:center}.demo b{font-weight:600;margin-right:10px}.demo .sp{flex:1}.demo button{background:none;border:0;color:var(--blue);font-weight:600;padding:0 10px;min-height:44px}.demo button:hover{text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:4px}
+header.top{background:var(--field);color:#fff}header.top .w{display:flex;flex-wrap:wrap;gap:0 40px;align-items:center;justify-content:space-between;min-height:84px}
+.brand{font:500 32px/1 var(--serif);letter-spacing:-.01em}.brand span{font:400 14px/1 Inter,sans-serif;letter-spacing:0;color:#f4ece2;border-left:1px solid var(--brass);padding-left:14px;margin-left:12px;display:inline-block;padding-block:5px;vertical-align:middle}
+nav{display:flex;gap:28px;align-self:stretch}nav a{color:#fff;text-decoration:none;display:flex;align-items:center;min-height:48px;border-bottom:3px solid transparent;border-top:3px solid transparent;font-weight:500;white-space:nowrap}nav a:hover{color:#f4ece2;border-bottom-color:#b88a4f80}nav a[aria-current]{border-bottom-color:var(--brass)}
+.sub{border-bottom:1px solid var(--line)}.sub .w{display:flex;gap:4px}.sub a{flex:none;padding:14px 12px 11px;color:var(--mute);text-decoration:none;font-weight:500;border-bottom:3px solid transparent}.sub a:hover{color:var(--blue)}.sub a[aria-current]{color:var(--blue);font-weight:600;border-color:var(--brass)}.sub i{font-style:normal;background:var(--brass);color:#191614;border-radius:9px;padding:1px 7px;font-size:13px;margin-left:6px}
+@media(min-width:1000px){.shell.adm{display:grid;grid-template-columns:232px minmax(0,1fr);min-height:calc(100vh - 130px)}.adm .sub{height:100%;border:0;border-right:1px solid var(--line);background:var(--soft)}.adm .sub .w{display:grid;gap:2px;padding:28px 0;position:sticky;top:0}.adm .sub a{border-bottom:0;border-left:3px solid transparent;padding:12px 20px 12px 25px;display:flex;justify-content:space-between}.adm .sub a[aria-current]{background:#fff;border-left-color:var(--brass)}.adm main{padding-inline:44px;margin:0;max-width:1180px;width:100%}}
+@media(max-width:600px){header.top .w{padding-top:14px;gap:4px;min-height:0}.brand{font-size:28px}nav{width:100%;gap:0;justify-content:space-between}nav a{border-top:0}.demo .sp{display:none}#clock{flex:1 0 50%}.demo b{flex:1 0 100%;padding-top:8px}.demo #clock{flex:1 0 100%}.demo button{flex:1;padding:0 4px}.long{display:none}}
+main{padding-block:40px 80px}.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:22px}.head p{color:var(--mute);max-width:62ch;margin-top:8px}
+label{display:block;font-weight:600;font-size:15px}label small,.hint{font-weight:400;color:var(--mute);font-size:14px}
+input:not([type=checkbox]),select,textarea{width:100%;min-height:46px;border:1px solid #a39a8e;border-radius:4px;background:var(--bg);padding:9px 12px;font-size:16px;font-weight:400;margin-top:5px}
+input[readonly],select:disabled{background:var(--soft);opacity:1;color:var(--ink)}textarea{min-height:84px;resize:vertical}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;padding-block:6px}.chk input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--blue)}
+.btn{background:var(--blue);color:#fff;border:1px solid transparent;border-radius:4px;min-height:46px;padding:0 18px;font-weight:600}.btn:hover{background:#12295f}.btn.alt:hover{background:var(--cream)}.btn.bad:hover{background:var(--redbg)}.btn.alt{background:transparent;color:var(--blue);border-color:var(--blue)}.btn.bad{background:transparent;color:var(--red);border-color:var(--red)}.btn.wide{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}.stackv{display:grid;gap:16px}
+.err{background:var(--redbg);color:var(--red);border-radius:4px;padding:11px 14px;font-weight:600}.ok{background:var(--greenbg);color:var(--green);border-radius:4px;padding:11px 14px;font-weight:600}.note{background:var(--tint);border-radius:4px;padding:11px 14px}
+.pill{display:inline-block;border-radius:4px;padding:2px 10px;font-size:14px;font-weight:600;background:var(--soft);white-space:nowrap}.pill.g{background:var(--greenbg);color:var(--green)}.pill.r{background:var(--redbg);color:var(--red)}.pill.b{background:var(--cream);color:var(--brasst)}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:start;font-size:14px;color:var(--mute);font-weight:600;padding:9px 8px;border-bottom:1px solid var(--brass);vertical-align:bottom}td{padding:11px 8px;border-bottom:1px solid var(--line);vertical-align:top}td small{display:block;color:var(--mute);font-size:14px}.n{font-variant-numeric:tabular-nums}
+.lnk{background:none;border:0;padding:0;color:var(--blue);font-weight:600;text-align:start;text-decoration:underline;text-decoration-color:var(--brass);text-underline-offset:4px;min-height:28px}
+.empty{padding:28px 0;color:var(--mute)}
+@media(max-width:760px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;color:var(--mute)}.stack td:empty{display:none}}
+/* 90-day track */
+.track{margin-top:14px}.bar{position:relative;height:30px;border-radius:3px;background:#efeae2;overflow:hidden}.bar u{position:absolute;inset-block:0;background:#dcc4a2}.bar i{position:absolute;top:8px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#031641;border:2px solid var(--bg)}.bar i.x{background:#b23a22}.bar i{z-index:1}.bar b{position:absolute;inset-block:0;width:3px;background:var(--ink)}
+.cap{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute);margin-top:5px}
+/* guide */
+.gwrap{display:grid;grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:36px 56px;align-items:start}.phone{border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 18px 50px #0316411f}.phone>.ph{background:var(--field);color:#fff;padding:14px 18px;display:flex;justify-content:space-between;gap:10px;align-items:center}.phone>.pb{padding:18px;display:grid;gap:18px}.ph button{background:#ffffff22;border:0;border-radius:7px;color:#fff;min-height:44px;padding:0 12px}
+.try{background:var(--cream);padding:22px 24px 8px}.try button{display:block;width:100%;text-align:start;background:none;border:0;border-top:1px solid #dccbb4;padding:14px 0}.try button:hover b{text-decoration:underline}.try b{color:var(--blue)}.try span{display:block;color:var(--mute);font-size:15px}
+.list button{display:flex;width:100%;justify-content:space-between;gap:10px;align-items:center;background:none;border:0;border-top:1px solid var(--line);padding:11px 0;text-align:start}.list small{display:block;color:var(--mute);font-size:14px}
+@media(max-width:860px){.gwrap{grid-template-columns:minmax(0,1fr)}.phone{border-radius:6px;box-shadow:none}}
+/* dashboard */
+.kp{background:var(--field);color:#fff;border-radius:4px;display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden}.kp div{padding:28px 26px;position:relative}.kp div+div::before{content:'';position:absolute;left:0;top:28px;bottom:28px;width:1px;background:#b88a4f99}.kp b{display:block;font:500 58px/1 var(--serif);font-variant-numeric:lining-nums}.kp span{display:block;margin-top:8px;font-size:14.5px;color:#f4ece2}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 48px;margin-top:34px}.hb{display:grid;grid-template-columns:9em 1fr 2em;gap:10px;align-items:center;padding:7px 0;font-size:15px}.hb i{display:block;height:14px;background:var(--blue);border-radius:2px;min-width:3px}
+@media(max-width:760px){.kp{grid-template-columns:1fr 1fr}.kp div{padding:20px 18px}.kp div:nth-child(3)::before{display:none}.kp b{font-size:46px}.two{grid-template-columns:minmax(0,1fr)}}
+.det{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px 48px;align-items:start}.phone .det{grid-template-columns:minmax(0,1fr);gap:22px}@media(max-width:860px){.det{grid-template-columns:minmax(0,1fr)}}
+.tl{list-style:none}.tl li{padding:11px 0;border-top:1px solid var(--line)}.tl small{color:var(--mute);font-size:14px;display:block}
+.sec{border-top:1px solid var(--brass);padding-top:14px;display:grid;gap:14px}
+details{border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-weight:700;color:var(--blue);min-height:32px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;list-style:none}.steps li{background:var(--soft);border-radius:4px;padding:16px}.steps b{display:block;margin-bottom:6px}.steps li:last-child{background:var(--field);color:#fff}@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}}
+.hb.z i{background:var(--brass)}.toast{position:fixed;inset-inline:16px;bottom:18px;margin:auto;width:fit-content;max-width:min(560px,calc(100% - 32px));background:#031641;color:#fff;border:1px solid var(--brass);border-radius:4px;padding:13px 18px;font-weight:600;z-index:9}.toast:empty{display:none}
+</style>
+<div class="demo"><div class="w"><b>Prototype with sample data</b><span id="clock"></span><span class="sp"></span><button id="d1" data-act="skip" data-n="1">+1 day</button><button id="d10" data-act="skip" data-n="10">+10 days</button><button id="d30" data-act="skip" data-n="30">+30 days</button><button id="rst" data-act="reset">Reset</button></div></div>
+<header class="top"><div class="w"><div class="brand">Sobti Group <span>Channel Partner CRM</span></div><nav aria-label="Views" id="nav"></nav></div></header>
+<div class="shell" id="shell"><div id="sub"></div>
+<main class="w" id="app"></main></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script id="engine">
+/* Lock rules. Pure functions over state S; days are whole-day numbers. */
+const LOCK=90,ACTIVE=30,BACKDATE=7;
+const STAGES=['Visited','Interested','Follow-up','Negotiation','Booked','Lost'];
+const LOST=['Budget','Location','Bought elsewhere','Not reachable','Other'];
+const PROJECTS=[{id:'sap',name:'Sobti Sapphire',areas:['Tower 1','Tower 2','Tower 3','Villas']},{id:'s2',name:'Site 2 (sample)',areas:['Block A','Block B']}];
+const GUIDES=[{id:'g1',name:'Arjun',project:'sap'},{id:'g2',name:'Meena',project:'s2'}];
+const pname=id=>PROJECTS.find(p=>p.id===id).name;
+function norm(m){let d=String(m||'').replace(/\D/g,'').replace(/^0+/,'');if(d.length===12&&d.startsWith('91'))d=d.slice(2);return /^[6-9]\d{9}$/.test(d)?'+91'+d:null}
+const uid=(S,p)=>p+(++S.seq);
+const findClient=(S,m)=>S.clients.find(c=>c.mobile===m||c.alts.includes(m));
+const getDeal=(S,c,p)=>S.deals.find(d=>d.clientId===c&&d.projectId===p);
+const locksOf=(S,c,p)=>S.locks.filter(l=>l.clientId===c&&l.projectId===p&&!l.void).sort((a,b)=>a.start-b.start||a.seq-b.seq);
+const lastLock=(S,c,p)=>locksOf(S,c,p).at(-1);
+const visitsOf=(S,c,p)=>S.visits.filter(v=>v.clientId===c&&v.projectId===p).sort((a,b)=>a.day-b.day||a.seq-b.seq);
+const bname=(S,id)=>id?S.brokers.find(b=>b.id===id).name:'Direct / walk-in';
+function log(S,c,p,now,who,role,type,text){S.events.push({id:uid(S,'e'),clientId:c,projectId:p,day:now.day,time:now.time,who,role,type,text})}
+function info(S,d,today){const vs=visitsOf(S,d.clientId,d.projectId),lk=lastLock(S,d.clientId,d.projectId),last=vs.at(-1).day;return{vs,lk,last,active:today-last<=ACTIVE,locked:today<=lk.end,left:lk.end-today}}
+const fail=m=>{throw new Error(m)};
+const brokerOk=(S,id)=>{const b=S.brokers.find(x=>x.id===id);return b&&b.status==='Approved'};
+
+function registerVisit(S,v,now){
+  const m=norm(v.mobile);if(!m)fail('Enter a valid 10-digit Indian mobile number.');
+  const p=PROJECTS.find(x=>x.id===v.projectId)||fail('Choose a site.');
+  if(!p.areas.includes(v.area))fail('Choose the site area.');
+  if(!Number.isInteger(v.day))fail('Choose the visit date.');
+  if(v.day>now.day)fail('The visit date can’t be in the future.');
+  const adm=v.role==='Admin';if(adm&&!String(v.reason||'').trim())fail('Enter why the guide didn’t log this visit.');
+  if(!adm&&v.day<now.day-BACKDATE)fail(`A visit can be entered up to ${BACKDATE} days late. Ask admin for older visits.`);
+  const name=String(v.name||'').trim().replace(/\s+/g,' ');if(name.length<2)fail('Enter the client’s name.');
+  const brought=v.brought||null;if(brought&&!brokerOk(S,brought))fail('That partner isn’t approved.');
+  let alt=null;if(String(v.alt||'').trim()){alt=norm(v.alt);if(!alt)fail('The alternate number isn’t valid.');if(alt===m)fail('The alternate number is the same as the main number.')}
+  let c=findClient(S,m);const isNew=!c;
+  if(isNew&&!v.consent)fail('Record the client’s consent before saving.');
+  let d=c&&getDeal(S,c.id,p.id);
+  const past=d&&v.day<visitsOf(S,c.id,p.id).at(-1).day,cover=d&&locksOf(S,c.id,p.id).find(l=>l.start<=v.day&&v.day<=l.end);
+  if(adm&&past&&!cover)fail('No partner lock covers this date, so adding it would change who gets the credit. Use Override partner lock instead.');
+  if(!adm&&past)fail('This client already has a later visit. The date must be on or after it.');
+  if(d&&!v.again&&visitsOf(S,c.id,p.id).some(x=>x.day===v.day))fail('A visit on this date is already saved for this client.');
+  if(isNew){c={id:uid(S,'c'),mobile:m,alts:[],altClaim:alt,name,verified:!!v.verified,consent:{day:now.day,time:now.time,source:'Site visit form'}};S.clients.push(c)}
+  else if(name!==c.name){log(S,c.id,p.id,now,v.who,v.role,'Name',`Name changed from ${c.name} to ${name}`);c.name=name}
+  if(!d){d={id:uid(S,'d'),clientId:c.id,projectId:p.id,stage:'Visited',followUp:null,lost:null,booking:null};S.deals.push(d)}
+  let lk=(adm&&cover)||lastLock(S,c.id,p.id),newLock=false;
+  if(!d.booking&&(!lk||v.day>lk.end)){lk={id:uid(S,'l'),seq:S.seq,clientId:c.id,projectId:p.id,brokerId:brought,start:v.day,end:v.day+LOCK,void:false};S.locks.push(lk);newLock=true}
+  const credited=lk.brokerId,conflict=!!brought&&brought!==credited;
+  const vis={id:uid(S,'v'),seq:S.seq,clientId:c.id,projectId:p.id,area:v.area,day:v.day,brought,credited,conflict,guide:v.who,lockId:lk.id,verified:!!(c.verified||v.verified)};
+  S.visits.push(vis);
+  const nth=visitsOf(S,c.id,p.id).length;
+  if(d.stage==='Lost'&&!past){d.stage='Visited';d.lost=null}
+  if(adm)log(S,c.id,p.id,now,v.who,v.role,conflict?'Conflict':'Visit',`Missed visit on ${v.dateText} added, ${brought?'with '+bname(S,brought):'client came alone'}. ${newLock?`${LOCK}-day lock started with`:'Credit stays with'} ${bname(S,credited)}. Reason: ${String(v.reason).trim()}`);
+  else log(S,c.id,p.id,now,v.who,v.role,conflict?'Conflict':'Visit',conflict?`Visit ${nth}, with ${bname(S,brought)}. Credit stays with ${bname(S,credited)}.`:newLock?`Visit ${nth}. ${LOCK}-day lock started with ${bname(S,credited)}.`:brought?`Visit ${nth}, again with ${bname(S,brought)}.`:`Visit ${nth}, client came alone. ${credited?`Credit stays with ${bname(S,credited)}.`:'Still a direct client.'}`);
+  if(String(v.note||'').trim())log(S,c.id,p.id,now,v.who,v.role,'Remark',String(v.note).trim());
+  return{client:c,deal:d,lock:lk,visit:vis,isNew,newLock,conflict}
+}
+function setStage(S,dealId,x,now,who,role){
+  const d=S.deals.find(q=>q.id===dealId);if(!STAGES.includes(x.stage))fail('Choose a status.');
+  if(d.booking&&d.booking.state==='confirmed')fail('This booking is confirmed. Admin must reverse it before the status can change.');
+  if(d.booking&&x.stage==='Booked'&&role!=='Admin')fail('This booking is already waiting for admin.');
+  if(x.stage==='Follow-up'&&!(x.followUp>=now.day))fail('Choose a follow-up date from today onwards.');
+  if(x.stage==='Lost'&&!LOST.includes(x.lost))fail('Choose why the client was lost.');
+  if(x.stage==='Booked'&&role==='Admin'&&(!String(x.unit||'').trim()||!(x.value>0)))fail('Enter the unit and booking value.');
+  const from=d.booking?'Booked, awaiting confirmation':d.stage;
+  if(x.stage==='Booked'){
+    const lk=lastLock(S,d.clientId,d.projectId);
+    if(role==='Admin'){d.booking={...(d.booking||{day:now.day,brokerId:lk.brokerId,lockId:lk.id}),state:'confirmed',unit:String(x.unit).trim(),value:x.value}}
+    else d.booking={state:'pending',day:now.day,brokerId:lk.brokerId,lockId:lk.id};
+  }else d.booking=null;
+  d.stage=x.stage;d.followUp=x.stage==='Follow-up'?x.followUp:null;d.lost=x.stage==='Lost'?x.lost:null;
+  const to=x.stage==='Booked'?(role==='Admin'?`Booked, unit ${d.booking.unit}, ₹${x.value} lakh. Credited to ${bname(S,d.booking.brokerId)}.`:'Booked, awaiting confirmation'):x.stage==='Lost'?`Lost (${x.lost})`:x.stage;
+  log(S,d.clientId,d.projectId,now,who,role,'Status',`${from} → ${to}`);
+}
+function undoBooking(S,dealId,reason,now){const d=S.deals.find(q=>q.id===dealId);if(!d.booking)fail('There is no booking.');if(!String(reason||'').trim())fail('Enter a reason.');d.booking=null;d.stage='Negotiation';log(S,d.clientId,d.projectId,now,'Admin','Admin','Status',`Booking removed, back to Negotiation. Reason: ${reason.trim()}`)}
+function remark(S,dealId,text,now,who,role){text=String(text||'').trim();if(!text)fail('Write a remark first.');const d=S.deals.find(q=>q.id===dealId);log(S,d.clientId,d.projectId,now,who,role,'Remark',text)}
+const NEEDS={unit:['Interested in',['Apartment','Villa']],budget:['Budget',['Under ₹50 lakh','₹50–75 lakh','₹75 lakh–1 crore','Above ₹1 crore']],when:['Plans to buy',['Within 1 month','1–3 months','3–6 months','Later']]};
+function editClient(S,dealId,x,now,who,role){
+  const d=S.deals.find(q=>q.id===dealId),c=S.clients.find(q=>q.id===d.clientId),name=String(x.name||'').trim().replace(/\s+/g,' '),raw=String(x.alt||'').trim(),alt=raw?norm(raw):null,out=[];
+  if(name.length<2)fail('Enter the client’s name.');if(raw&&!alt)fail('The alternate number isn’t valid.');if(alt===c.mobile)fail('The alternate number is the same as the main number.');
+  const ch=(l,a,b)=>{if((a||'')!==(b||''))out.push(`${l}: ${a||'not set'} → ${b||'not set'}`)};
+  ch('Name',c.name,name);ch('Alternate mobile',c.altClaim,alt);const need={};
+  for(const k in NEEDS){const v=x[k]||'';if(v&&!NEEDS[k][1].includes(v))fail('Choose an option from the list.');need[k]=v;ch(NEEDS[k][0],d.need?.[k],v)}
+  if(!out.length)fail('Nothing has changed.');
+  c.name=name;c.altClaim=alt;d.need=need;log(S,c.id,d.projectId,now,who,role,'Details',out.join('. '))}
+function overrideLock(S,dealId,brokerId,reason,now){
+  const d=S.deals.find(q=>q.id===dealId),lk=lastLock(S,d.clientId,d.projectId);brokerId=brokerId||null;
+  if(d.booking)fail('This client has a booking. Remove the booking before changing the partner.');
+  if(now.day>lk.end)fail('This lock has already ended. The next visit will start a new one.');
+  if(brokerId===lk.brokerId)fail('Choose a different partner.');if(brokerId&&!brokerOk(S,brokerId))fail('That partner isn’t approved.');
+  if(!String(reason||'').trim())fail('Enter a reason. It is saved in the history.');
+  lk.void=true;const n={...lk,id:uid(S,'l'),seq:S.seq,brokerId,void:false};S.locks.push(n);
+  for(const v of S.visits)if(v.lockId===lk.id)v.lockId=n.id;
+  log(S,d.clientId,d.projectId,now,'Admin','Admin','Override',`Partner changed from ${bname(S,lk.brokerId)} to ${bname(S,brokerId)}. Lock end date unchanged. Reason: ${reason.trim()}`);
+}
+function changeMobile(S,clientId,mobile,projectId,now){const m=norm(mobile),c=S.clients.find(x=>x.id===clientId);if(!m)fail('Enter a valid 10-digit Indian mobile number.');if(findClient(S,m))fail('That number already belongs to a client.');const old=c.mobile;c.mobile=m;log(S,c.id,projectId,now,'Admin','Admin','Number',`Mobile changed from ${old} to ${m}`)}
+function duplicates(S){
+  const out=[],first=c=>Math.min(...S.visits.filter(v=>v.clientId===c.id).map(v=>v.day)),key=n=>n.toLowerCase().replace(/[^\p{L}]/gu,'');
+  for(let i=0;i<S.clients.length;i++)for(let j=i+1;j<S.clients.length;j++){
+    let a=S.clients[i],b=S.clients[j];if(S.notDup.includes([a.id,b.id].sort().join()))continue;
+    const alt=a.altClaim===b.mobile||b.altClaim===a.mobile||(a.altClaim&&a.altClaim===b.altClaim);
+    const same=key(a.name)===key(b.name)&&Math.abs(first(a)-first(b))<=LOCK&&S.deals.some(d=>d.clientId===a.id&&getDeal(S,b.id,d.projectId));
+    if(!alt&&!same)continue;if(first(b)<first(a))[a,b]=[b,a];out.push({keep:a,dup:b,why:alt?'Alternate number matches':'Same name at the same site within 90 days'})}
+  return out}
+function mergeClients(S,keepId,dupId,now){
+  const k=S.clients.find(c=>c.id===keepId),u=S.clients.find(c=>c.id===dupId);
+  if(S.deals.some(d=>d.clientId===dupId&&d.booking))fail('The duplicate has a booking. Remove it before merging.');
+  for(const d of S.deals.filter(x=>x.clientId===dupId)){
+    const kd=getDeal(S,keepId,d.projectId),kl=kd?locksOf(S,keepId,d.projectId):[];
+    for(const l of locksOf(S,dupId,d.projectId)){const cover=kl.find(q=>l.start<=q.end&&q.start<=l.end);if(cover){l.void=true;for(const v of S.visits)if(v.lockId===l.id){v.lockId=cover.id;v.credited=cover.brokerId;v.conflict=!!v.brought&&v.brought!==cover.brokerId}}l.clientId=keepId}
+    if(kd)S.deals=S.deals.filter(x=>x!==d);else d.clientId=keepId;
+    log(S,keepId,d.projectId,now,'Admin','Admin','Merge',`Merged with ${u.name} (${u.mobile}). The earlier partner lock applies.`)}
+  for(const a of ['visits','events'])for(const x of S[a])if(x.clientId===dupId)x.clientId=keepId;
+  k.alts.push(u.mobile,...u.alts);S.clients=S.clients.filter(c=>c.id!==dupId)}
+function addBroker(S,b,now){
+  const m=norm(b.mobile),t=s=>String(s||'').trim();
+  if(t(b.name).length<2)fail('Enter your full name.');if(!t(b.firm))fail('Enter your firm’s name.');if(!m)fail('Enter a valid 10-digit Indian mobile number.');
+  if(S.brokers.some(x=>x.mobile===m))fail('This mobile number is already registered.');
+  if(t(b.rera).length<5)fail('Enter your RERA agent number.');if(!/^[A-Z]{5}\d{4}[A-Z]$/.test(t(b.pan).toUpperCase()))fail('PAN should look like ABCDE1234F.');
+  if(!b.agree)fail('Accept the declaration to continue.');
+  const n={id:uid(S,'b'),name:t(b.name),firm:t(b.firm),mobile:m,rera:t(b.rera).toUpperCase(),pan:t(b.pan).toUpperCase(),doc:b.doc||'',status:'Pending',day:now.day};S.brokers.push(n);return n}
+function perf(S,o){
+  const rows=[...S.brokers.filter(b=>b.status!=='Pending'&&b.status!=='Rejected'),null].map(b=>{
+    const id=b?b.id:null,seen=new Map();
+    for(const l of S.locks.filter(l=>!l.void&&l.brokerId===id&&(!o.project||l.projectId===o.project)).sort((x,y)=>x.start-y.start)){const k=l.clientId+l.projectId;if(!seen.has(k))seen.set(k,{l,ids:[]});seen.get(k).ids.push(l.id)}
+    const co=[...seen.values()].filter(x=>x.l.start>=o.from);let visits=0,re=0,booked=0,open=0;
+    for(const x of co){const n=S.visits.filter(v=>x.ids.includes(v.lockId)).length,d=getDeal(S,x.l.clientId,x.l.projectId);visits+=n;if(n>1)re++;
+      if(d.booking&&d.booking.state==='confirmed'&&x.ids.includes(d.booking.lockId))booked++;else if(d.stage!=='Lost'&&x.ids.includes(lastLock(S,d.clientId,d.projectId).id))open++}
+    const mine=S.visits.filter(v=>v.brought===id&&(!o.project||v.projectId===o.project));
+    return{id,name:b?b.name:'Direct / walk-in',firm:b?b.firm:'No partner',clients:co.length,visits,re,booked,open,conflicts:id?mine.filter(v=>v.conflict&&v.day>=o.from).length:0,last:mine.length?Math.max(...mine.map(v=>v.day)):null}});
+  return rows.sort((a,b)=>b.booked-a.booked||b.clients-a.clients)}
+
+function seed(T){
+  const S={v:1,seq:0,offset:0,brokers:[],clients:[],deals:[],locks:[],visits:[],events:[],notDup:[]},mob=n=>'70000'+String(n).padStart(5,'0');
+  [['Rakesh Mehra','Mehra Estates'],['Pooja Arora','Arora Realty'],['Imran Qureshi','Terai Properties'],['Sandeep Gill','Gill Associates'],['Vikas Rana','Rana Homes'],['Kavita Joshi','Joshi Homes'],['Deepak Bisht','Bisht & Sons']].forEach(([name,firm],i)=>{const b=addBroker(S,{name,firm,mobile:mob(901+i),rera:'SAMPLE-AGT-'+(1001+i),pan:'ABCDE12'+(30+i)+'F',agree:true},{day:T-(i>4?i-4:170),time:'10:00'});b.status=i>4?'Pending':'Approved'});
+  const B=S.brokers.map(b=>b.id);
+  /* name, number, project, visits [daysAgo, partner index or -1], final status, extra */
+  const R=[['Amit Verma',11,'sap',[[60,0]],'Interested'],['Neha Saxena',12,'sap',[[41,1],[12,1]],'Negotiation'],['Harpreet Singh',13,'sap',[[95,2]],'Interested'],['Sunita Pant',14,'sap',[[5,-1]],'Visited'],
+  ['Manoj Tiwari',15,'sap',[[70,0],[48,0],[20,1]],'Follow-up',0],['Ritu Agarwal',16,'sap',[[84,3],[25,3]],'Follow-up',0],['Gaurav Chauhan',17,'sap',[[132,0],[110,0]],'Booked',['T1-804',62]],['Shalini Rawat',18,'sap',[[120,1]],'Lost','Budget'],
+  ['Farhan Ali',19,'sap',[[118,2],[90,2],[71,2]],'Booked',['Villa 12',148]],['Preeti Negi',20,'sap',[[88,0]],'Lost','Bought elsewhere'],['Jaspal Kaur',21,'sap',[[33,3]],'Interested'],['Anil Gupta',22,'sap',[[27,0],[9,0]],'pending'],
+  ['Mohit Bansal',23,'sap',[[18,1]],'Interested'],['Tarun Kapoor',24,'sap',[[15,2],[3,0]],'Interested'],['Usha Rani',25,'sap',[[8,0]],'Visited'],['Usha Rani',26,'sap',[[2,1]],'Visited'],
+  ['Karan Malhotra',27,'sap',[[104,-1],[80,-1]],'Booked',['T2-1102',66]],['Seema Dhami',28,'sap',[[52,-1],[30,1]],'Follow-up',2],['Rohit Yadav',29,'sap',[[76,1],[50,1]],'Booked',['T3-506',59]],['Geeta Bora',30,'sap',[[1,3]],'Visited'],
+  ['Naresh Pal',31,'s2',[[58,2],[22,2]],'Negotiation'],['Divya Mishra',32,'s2',[[36,0]],'Interested'],['Sameer Khanna',33,'s2',[[14,1],[6,2]],'Follow-up',1],['Lata Kumari',34,'s2',[[4,-1]],'Visited'],['Amit Verma',35,'s2',[[10,3]],'Interested']];
+  const plan=[];R.forEach((r,i)=>r[3].forEach((v,k)=>plan.push({r,i,day:T-v[0],b:v[1],last:k===r[3].length-1})));plan.sort((a,b)=>a.day-b.day);
+  const later=[];
+  for(const q of plan){const[name,n,p,,st,x]=q.r,pr=PROJECTS.find(z=>z.id===p),g=GUIDES.find(z=>z.project===p).name,now={day:q.day,time:`${10+q.i%8}:${String(q.i*7%60).padStart(2,'0')}`};
+    const res=registerVisit(S,{mobile:mob(n),name,projectId:p,area:pr.areas[q.i%pr.areas.length],day:q.day,brought:q.b<0?null:B[q.b],consent:true,verified:n!==25,who:g,role:'Guide'},now);
+    if(q.last&&st!=='Visited')later.push({id:res.deal.id,st,x,g,day:Math.min(T,q.day+(st==='Booked'?12:1))})}
+  for(const l of later){const now={day:l.day,time:'17:30'},follow=l.st==='Follow-up';
+    if(l.st==='Booked')setStage(S,l.id,{stage:'Booked',unit:l.x[0],value:l.x[1]},now,'Admin','Admin');else setStage(S,l.id,{stage:l.st==='pending'?'Booked':l.st,followUp:follow?T+l.x:null,lost:l.x},now,l.g,'Guide')}
+  const say=(name,t,ago)=>{const c=S.clients.find(c=>c.name===name),d=S.deals.find(d=>d.clientId===c.id);remark(S,d.id,t,{day:T-ago,time:'18:05'},GUIDES.find(g=>g.project===d.projectId).name,'Guide')};
+  const want=(n,unit,budget,when,ago)=>{const c=S.clients.find(c=>c.name===n),d=S.deals.find(d=>d.clientId===c.id);editClient(S,d.id,{name:c.name,alt:c.altClaim,unit,budget,when},{day:T-ago,time:'18:00'},'Arjun','Guide')};
+  want('Amit Verma','Apartment','₹50–75 lakh','1–3 months',59);want('Neha Saxena','Apartment','₹50–75 lakh','Within 1 month',11);want('Manoj Tiwari','Villa','Above ₹1 crore','3–6 months',19);
+  say('Amit Verma','Liked the park-facing units. Wants to bring his parents next time.',59);say('Neha Saxena','Asked for a payment plan. Home loan already approved.',11);say('Ritu Agarwal','Comparing with one more project. Call after the weekend.',24);
+  S.brokers[4].status='Suspended';return S}
+</script>
+<script>
+{
+const $=q=>document.querySelector(q),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='sobti-crm-proto-1',real=()=>{const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+let S,F={},U={guide:'g1',screen:'home',msg:null,look:null,deal:null,otp:null,done:null},tt;
+try{S=JSON.parse(localStorage.getItem(KEY))}catch{}if(!S||S.v!==1)S=seed(real());
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const today=()=>real()+S.offset,now=()=>({day:today(),time:new Date().toTimeString().slice(0,5)});
+const fd=n=>new Date(n*864e5).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}).replace(/ /g,'\u00a0');
+const iso=n=>new Date(n*864e5).toISOString().slice(0,10),un=s=>s?Math.round(Date.parse(s+'T00:00:00Z')/864e5):NaN;
+const fm=m=>m.replace(/^(\+91)(\d{5})(\d{5})$/,'$1 $2 $3'),cl=id=>S.clients.find(c=>c.id===id),days=n=>n+(n===1?' day':' days');
+const inr=l=>l>=100?`₹${+(l/100).toFixed(2)}\u00a0crore`:`₹${l} lakh`,guide=()=>GUIDES.find(g=>g.id===U.guide);
+const VIEWS={register:'Partner registration',guide:'Site guide',admin:'Admin'};
+const SUBS={admin:'Dashboard','admin-partners':'Channel Partners','admin-clients':'Clients','admin-visits':'Visits','admin-conflicts':'Conflicts','admin-performance':'Performance','admin-phase2':'Phase 2 (proposed)'};
+const view=()=>{const h=location.hash.slice(1);return h==='register'||h==='guide'||SUBS[h]?h:'admin'};
+const inp=(id,l,o={})=>`<label for="${id}">${l}${o.opt?' <small>(optional)</small>':''}<input id="${id}" type="${o.type||'text'}" value="${esc(F[id]??o.def??'')}" ${o.at||''}></label>`;
+const sel=(id,l,opts,o={})=>`<label for="${id}">${l}<select id="${id}" ${o.live?'data-live':''} ${o.dis?'disabled':''}>${opts.map(([v,t])=>`<option value="${esc(v)}" ${String(F[id]??o.def??'')===String(v)?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`;
+const chk=(id,l)=>`<label class="chk" for="${id}"><input type="checkbox" id="${id}" ${F[id]?'checked':''}><span>${l}</span></label>`;
+const btn=(act,t,c='',d='')=>`<button type="button" class="btn ${c}" data-act="${act}" ${d}>${t}</button>`;
+const msg=()=>U.msg?`<p class="${U.msg.ok?'ok':'err'}" role="alert">${esc(U.msg.t)}</p>`:'';
+const approved=()=>S.brokers.filter(b=>b.status==='Approved').map(b=>[b.id,`${b.name}, ${b.firm}`]);
+const nv=n=>n+(n===1?' visit':' visits');
+const stagePill=d=>d.booking?.state==='pending'?'<span class="pill b">Booked, to confirm</span>':`<span class="pill ${d.stage==='Booked'?'g':d.stage==='Lost'?'r':''}">${d.stage}</span>`;
+const actPill=i=>`<span class="pill ${i.active?'g':''}">${i.active?'Active':'Inactive'}</span>`;
+const lockTxt=i=>i.locked?`${days(i.left)} left`:`Ended ${fd(i.lk.end)}`;
+function track(i){const pc=n=>Math.max(0,Math.min(100,(n-i.lk.start)/LOCK*100)),vs=i.vs.filter(v=>v.lockId===i.lk.id);
+  return `<div class="track"><div class="bar" role="img" aria-label="Lock day ${Math.min(LOCK,today()-i.lk.start)} of ${LOCK}, ${vs.length} visits">${vs.map(v=>`<u style="left:${pc(v.day)}%;right:${100-pc(v.day+ACTIVE)}%"></u>`).join('')}${vs.map(v=>`<i class="${v.conflict?'x':''}" style="left:clamp(9px,${pc(v.day)}%,calc(100% - 9px))"></i>`).join('')}${i.locked?`<b style="left:min(${pc(today())}%,calc(100% - 3px))"></b>`:''}</div><div class="cap"><span>First visit ${fd(i.lk.start)}</span><span>Lock ends ${fd(i.lk.end)}</span></div><p class="hint">Dots are visits, shaded parts are active periods, and the line is today.</p></div>`}
+
+function vRegister(){
+  if(U.done)return `<div class="stackv" style="max-width:620px"><h1>Registration received</h1><p class="ok">${esc(U.done)}, your details are with the Sobti team for approval.</p><p>Once approved, site guides can select you when you bring a client. There is no login to remember.</p><div class="row">${btn('regagain','Register another partner')}<a class="btn alt" style="display:inline-flex;align-items:center;text-decoration:none" href="#admin-partners">See it in admin</a></div></div>`;
+  return `<div class="head"><div><h1>Register as a channel partner</h1><p>Register once. After approval, every client you bring first is credited to you for 90 days from their first site visit.</p></div></div>
+  <form class="stackv" style="max-width:760px" data-form="register" novalidate>${msg()}<p class="note">This is a prototype. Please enter sample details, not real ones.</p>
+  <div class="g2">${inp('r-name','Full name')}${inp('r-firm','Firm name')}${inp('r-mobile','Mobile number',{type:'tel',at:'inputmode="tel" placeholder="70000 00999"'})}${inp('r-rera','RERA agent number')}${inp('r-pan','PAN',{at:'placeholder="ABCDE1234F" maxlength="10" autocapitalize="characters"'})}
+  <label for="r-doc">RERA certificate <small>(optional, file name only is kept)</small><input id="r-doc" type="file" accept=".pdf,image/*"></label></div>
+  ${chk('r-agree','I confirm these details are correct and agree to Sobti Group contacting me about client visits.')}<div><button class="btn">Submit for approval</button></div></form>`}
+
+function lookResult(){
+  const L=U.look,g=guide();if(!L)return'';
+  const c=cl(L.clientId),d=c&&getDeal(S,c.id,g.project),i=d&&info(S,d,today()),covered=i&&(i.locked||d.booking),area=PROJECTS.find(p=>p.id===g.project).areas.map(a=>[a,a]);
+  let h='<form class="stackv" data-form="visit" novalidate>';
+  if(!c)h+=`<div><h2>New client</h2><p class="hint">${fm(L.mobile)} hasn’t visited before.</p></div>`;
+  else if(!d)h+=`<div><h2>${esc(c.name)}</h2><p class="hint">Known client, first visit to this site. A new lock will start here.</p></div>`;
+  else h+=`<div><h2>${esc(c.name)}</h2><p class="hint">${fm(c.mobile)} · ${nv(i.vs.length)} so far, last on ${fd(i.last)}</p><p style="margin-top:6px">${actPill(i)} ${stagePill(d)}</p></div>${covered?`<div class="note"><b>Locked to ${esc(bname(S,i.lk.brokerId))}</b><br>${i.locked?`Until ${fd(i.lk.end)}, ${lockTxt(i)}`:'Booking in place'}. The credited partner can’t be changed here.</div>${track(i)}`:`<p class="note">The lock with ${esc(bname(S,i.lk.brokerId))} ended on ${fd(i.lk.end)}. This visit starts a new one.</p>`}`;
+  h+=inp('v-name','Client name')+(c?'':inp('v-alt','Alternate mobile',{type:'tel',opt:1}));
+  h+=`<div class="g2">${sel('v-area','Site area',[['','Choose'],...area])}${inp('v-day','Visit date',{type:'date',def:iso(today()),at:`max="${iso(today())}" min="${iso(today()-BACKDATE)}"`})}</div>`;
+  if(covered)h+=sel('v-cred','Credited partner (auto-selected)',[['x',bname(S,i.lk.brokerId)]],{dis:1})+sel('v-brok','Who came with the client today?',[['','Nobody, came on their own'],...approved()]);
+  else h+=sel('v-brok','Through channel partner',[['?','Choose'],['','Direct / walk-in'],...approved()],{def:'?'});
+  h+=`<label for="v-note">What did the client say today? <small>(optional)</small><textarea id="v-note">${esc(F['v-note']||'')}</textarea></label>`;
+  if(U.same)h+=chk('v-again','This is a genuine second visit on the same day.');
+  if(!c){h+=`<div class="stackv" style="gap:10px"><h3>Verify the number</h3>${U.otp?.ok?'<p class="ok">Number verified</p>':U.otp?`<p class="note">Demo code: <b>${U.otp.code}</b>. No real SMS is sent.</p><div class="row"><div style="flex:1">${inp('v-otp','Enter code',{at:'inputmode="numeric" maxlength="4" autocomplete="off"'})}</div>${btn('otpcheck','Verify')}</div>`:btn('otpsend','Send code','alt wide')}${U.otp?.ok?'':chk('v-skip','SMS isn’t working. Save as unverified.')}</div>`+chk('v-consent','The client agrees to be contacted about this enquiry.')}
+  return h+`${msg()}<div class="stackv" style="gap:10px"><button class="btn wide">Save visit</button>${btn('ghome','Cancel','alt wide')}</div></form>`}
+
+function detail(d,role){
+  const c=cl(d.clientId),i=info(S,d,today()),A=role==='Admin',conf=d.booking?.state==='confirmed',pend=d.booking?.state==='pending',st=F['s-stage']??d.stage;
+  const ev=S.events.filter(e=>e.clientId===c.id&&e.projectId===d.projectId).sort((a,b)=>b.day-a.day||Number(b.id.slice(1))-Number(a.id.slice(1)));
+  return `<div class="stackv" style="gap:22px"><div><h2 style="font-size:40px;font-weight:500">${esc(c.name)}</h2><p class="hint">${fm(c.mobile)}${c.alts.length?', also '+c.alts.map(fm).join(', '):''} · ${pname(d.projectId)}</p><p style="margin-top:4px"><b>${nv(i.vs.length)}</b>, last on ${fd(i.last)}</p>${d.need&&Object.values(d.need).some(Boolean)?`<p style="margin-top:4px">${Object.values(d.need).filter(Boolean).map(esc).join(', ')}</p>`:''}<p style="margin-top:8px">${actPill(i)} ${stagePill(d)} ${c.verified?'':'<span class="pill r">Number unverified</span>'}</p></div>${msg()}
+  <div class="det"><div class="stackv" style="gap:24px">
+  <div class="sec"><div><h3>Credited to ${esc(bname(S,conf?d.booking.brokerId:i.lk.brokerId))}</h3><p class="hint">${conf?`Fixed by the booking on ${fd(d.booking.day)}: unit ${esc(d.booking.unit)}, ₹${d.booking.value} lakh`:i.locked?'Lock has '+lockTxt(i):'Lock '+lockTxt(i).toLowerCase()+'. The next visit starts a new one.'}</p>${track(i)}</div></div>
+  ${conf?'':`<form class="sec" data-form="stage" novalidate><h3>${pend&&A?'Confirm or change status':'Update status'}</h3>${sel('s-stage','Status',STAGES.map(s=>[s,s]),{live:1,def:d.stage})}
+   ${st==='Follow-up'?inp('s-follow','Follow-up date',{type:'date',def:iso(d.followUp??today()+1),at:`min="${iso(today())}"`}):''}${st==='Lost'?sel('s-lost','Reason',[['','Choose'],...LOST.map(x=>[x,x])],{def:d.lost||''}):''}
+   ${st==='Booked'?(A?`<div class="g2">${inp('s-unit','Unit')}${inp('s-value','Value (₹ lakh)',{at:'inputmode="decimal"'})}</div>`:'<p class="note">Admin confirms the unit and value before it counts as a booking.</p>'):''}<div><button class="btn">${st==='Booked'&&A?'Confirm booking':'Save status'}</button></div></form>`}
+  <form class="sec" data-form="remark" novalidate><label for="s-rem">Add a remark<textarea id="s-rem">${esc(F['s-rem']||'')}</textarea></label><div><button class="btn alt">Add remark</button></div></form>
+  <details><summary>Edit client details</summary><form class="stackv" data-form="edit" novalidate><div class="g2">${inp('c-name','Client name',{def:c.name})}${inp('c-alt','Alternate mobile',{type:'tel',opt:1,def:c.altClaim||''})}${Object.entries(NEEDS).map(([k,[l,o]])=>sel('c-'+k,l,[['','Not set'],...o.map(x=>[x,x])],{def:d.need?.[k]||''})).join('')}</div><div><button class="btn alt">Save details</button></div></form></details>
+  ${A?`<div class="stackv"><details><summary>Add a missed visit</summary><form class="stackv" data-form="late" novalidate><p class="hint">Site guides log visits. Use this only for one they missed.</p><div class="g2">${inp('a-vday','Visit date',{type:'date',at:`max="${iso(today())}"`})}${sel('a-varea','Site area',[['','Choose'],...PROJECTS.find(p=>p.id===d.projectId).areas.map(a=>[a,a])])}</div>${sel('a-vbrok','Who came with the client?',[['','Nobody, came on their own'],...approved()])}${inp('a-vreason','Why wasn’t it logged by the guide? (required)')}${U.same?chk('a-vagain','This is a genuine second visit on the same day.'):''}<div><button class="btn alt">Add visit</button></div></form></details>${d.booking?`<details><summary>Remove booking</summary><form class="stackv" data-form="undo" novalidate>${inp('a-undo','Reason')}<div><button class="btn bad">Remove booking</button></div></form></details>`:i.locked?`<details><summary>Override partner lock</summary><form class="stackv" data-form="override" novalidate>${sel('a-brok','New partner',[['','Direct / walk-in'],...approved()],{def:i.lk.brokerId||''})}${inp('a-reason','Reason (required)')}<div><button class="btn bad">Override lock</button></div></form></details>`:''}<details><summary>Change mobile number</summary><form class="stackv" data-form="mobile" novalidate>${inp('a-mob','New mobile number',{type:'tel'})}<div><button class="btn alt">Save number</button></div></form></details></div>`:''}</div>
+  <div><div class="sec" style="gap:4px"><h3>History</h3></div><ul class="tl">${ev.map(e=>`<li>${e.type==='Conflict'?'<span class="pill r">Conflict</span> ':e.type==='Override'?'<span class="pill b">Override</span> ':''}${esc(e.text)}<small>${esc(e.who)}${e.who===e.role?'':', '+(e.role==='Guide'?'site guide':'admin')} · ${fd(e.day)}, ${e.time}</small></li>`).join('')}</ul></div></div></div>`}
+
+function vGuide(){
+  const g=guide(),mine=S.deals.filter(d=>d.projectId===g.project),d=mine.find(x=>x.id===U.deal);let body;
+  if(U.screen==='client'&&d)body=detail(d,'Guide');
+  else if(U.screen==='visit')body=lookResult();
+  else{const due=mine.filter(x=>x.followUp!=null&&x.followUp<=today()),rec=mine.map(x=>[x,info(S,x,today())]).sort((a,b)=>b[1].last-a[1].last).slice(0,6),li=(x,t)=>`<button type="button" id="o-${x.id}${t[0]==='D'?'f':''}" data-act="gopen" data-id="${x.id}"><span><b>${esc(cl(x.clientId).name)}</b><small>${t}</small></span>${stagePill(x)}</button>`;
+    body=`<form class="stackv" data-form="look" novalidate><div><h2>Client’s mobile number</h2><p class="hint">Always start here. It shows if the client is already locked.</p></div>${inp('g-mob','Mobile number',{type:'tel',at:'inputmode="tel" autocomplete="off"'})}${msg()}<button class="btn wide">Check number</button></form>
+    <div class="list"><h3 style="padding-bottom:8px">Follow-ups to do (${due.length})</h3>${due.map(x=>li(x,'Due '+fd(x.followUp))).join('')||'<p class="hint">Nothing due today.</p>'}</div>
+    <div class="list"><h3 style="padding-bottom:8px">Latest visits</h3>${rec.map(([x,i])=>li(x,`${fd(i.last)}, ${esc(bname(S,i.lk.brokerId))}`)).join('')}</div>`}
+  const T=[['7000000011','Locked to another partner','Amit Verma first came with Rakesh Mehra. Bring him with Pooja Arora and see who gets the credit.'],['7000000013','Lock has ended','Harpreet Singh first came with Imran Qureshi. The next partner to bring him gets a new lock.'],['7000000099','New client','Enter full details, verify the number and start a 90-day lock.']];
+  return `<div class="gwrap"><section class="phone"><div class="ph"><div><b>${g.name}</b><br><span style="font-size:14px">${pname(g.project)}</span></div>${U.screen==='home'?`<button type="button" id="sw" data-act="gswitch">Switch guide</button>`:`<button type="button" id="bk" data-act="ghome">Back</button>`}</div><div class="pb">${body}</div></section>
+  <aside class="stackv"><div><h1>Log a site visit</h1><p style="color:var(--mute);margin-top:10px;max-width:52ch">The guide enters the mobile number first. The system decides who gets the credit, using the first verified visit.</p></div><div class="try"><h3 style="padding-bottom:10px">Try these numbers at Sobti Sapphire</h3>${T.map(([m,a,b])=>`<button type="button" id="t${m}" data-act="try" data-m="${m}"><b>${a}: ${m.slice(0,5)} ${m.slice(5)}</b><span>${b}</span></button>`).join('')}</div></aside></div>`}
+
+const rowsD=()=>S.deals.map(d=>({d,c:cl(d.clientId),i:info(S,d,today())}));
+const open=(d,t)=>`<button type="button" class="lnk" data-act="aopen" data-id="${d.id}">${esc(t)}</button>`;
+const tbl=(h,r,none)=>r.length?`<table class="stack"><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${r.map(x=>`<tr>${x.map((y,k)=>`<td data-l="${h[k]}">${y}</td>`).join('')}</tr>`).join('')}</tbody></table>`:`<p class="empty">${none}</p>`;
+const head=(t,p,x='')=>`<div class="head"><div><h1>${t}</h1><p>${p}</p></div>${x}</div>`;
+function vDash(){
+  const R=rowsD(),act=R.filter(r=>r.i.active).length,lk=R.filter(r=>r.i.locked).length,bk=R.filter(r=>r.d.booking?.state==='confirmed'),pend=R.filter(r=>r.d.booking?.state==='pending'),end=R.filter(r=>r.i.locked&&r.i.left<=14&&!r.d.booking&&r.d.stage!=='Lost').sort((a,b)=>a.i.left-b.i.left),v30=S.visits.filter(v=>v.day>today()-30).length,P=perf(S,{from:-1e9,project:''}).filter(p=>p.clients),mx=Math.max(1,...P.map(p=>p.clients)),wait=S.brokers.filter(b=>b.status==='Pending');
+  return head('Site visits at a glance',`${pname('sap')} and ${pname('s2')}`)+`<div class="kp"><div><b>${v30}</b><span>visits in the last 30 days</span></div><div><b>${act}</b><span>active clients</span></div><div><b>${lk}</b><span>clients under a lock</span></div><div><b>${bk.length}</b><span>confirmed bookings, ${inr(bk.reduce((a,r)=>a+r.d.booking.value,0))}</span></div></div>
+  <div class="two"><section><h2>Needs your decision</h2>${tbl(['What','Who'],[...pend.map(r=>['Confirm booking',open(r.d,r.c.name)]),...wait.map(b=>['Approve partner',`<a href="#admin-partners" class="lnk">${esc(b.name)}</a>`]),...duplicates(S).map(x=>['Possible duplicate',`<a href="#admin-conflicts" class="lnk">${esc(x.dup.name)}</a>`])],'Nothing is waiting.')}</section>
+  <section><h2>Locks ending within 14 days</h2>${tbl(['Client','Partner','Time left'],end.map(r=>[open(r.d,r.c.name),esc(bname(S,r.i.lk.brokerId)),days(r.i.left)]),'No locks end in the next 14 days.')}</section></div>
+  <div class="two"><section><h2 style="margin-bottom:12px">Clients credited to each partner</h2>${P.sort((a,b)=>b.clients-a.clients).map(p=>`<div class="hb"><span>${esc(p.name)}</span><i style="width:${p.clients/mx*100}%"></i><span class="n">${p.clients}</span></div>`).join('')}</section><section><h2 style="margin-bottom:12px">Where clients stand</h2>${(q=>q.map(([s,n])=>`<div class="hb z"><span>${s}</span><i style="width:${n/Math.max(...q.map(x=>x[1]))*100}%"></i><span class="n">${n}</span></div>`).join(''))(STAGES.map(s=>[s,R.filter(r=>r.d.stage===s).length]))}</section></div>`}
+function vBrokers(){const o={Pending:0,Approved:1,Suspended:2,Rejected:3},L=[...S.brokers].sort((a,b)=>o[a.status]-o[b.status]);
+  return head('Channel Partners','Only approved partners appear in the site guide’s list. Suspending a partner keeps their existing locks.')+tbl(['Partner','Mobile','RERA and PAN','Registered','Status','Action'],L.map(b=>[`<b>${esc(b.name)}</b><small>${esc(b.firm)}</small>`,fm(b.mobile),`${esc(b.rera)}<small>${esc(b.pan.slice(0,2)+'••••••'+b.pan.slice(-2))}${b.doc?', '+esc(b.doc):''}</small>`,fd(b.day),`<span class="pill ${b.status==='Approved'?'g':b.status==='Pending'?'b':'r'}">${b.status}</span>`,b.status==='Pending'?`<div class="row">${btn('bstat','Approve','',`id="ap${b.id}" data-id="${b.id}" data-s="Approved"`)}${btn('bstat','Reject','bad',`data-id="${b.id}" data-s="Rejected"`)}</div>`:b.status==='Approved'?btn('bstat','Suspend','bad',`data-id="${b.id}" data-s="Suspended"`):btn('bstat','Approve','alt',`data-id="${b.id}" data-s="Approved"`)]),'')}
+function vClients(){const q=(F['f-q']||'').toLowerCase().trim(),qd=q.replace(/\D/g,''),f=F['f-st']||'',b=F['f-br']||'',a=F['f-ac']||'';
+  const R=rowsD().filter(r=>(!q||r.c.name.toLowerCase().includes(q)||(qd&&[r.c.mobile,...r.c.alts].some(m=>m.includes(qd))))&&(!f||r.d.stage===f)&&(!b||(r.i.lk.brokerId||'direct')===b)&&(!a||(a==='a')===r.i.active)).sort((x,y)=>y.i.last-x.i.last);
+  return head('Clients','One row for each client at each site.')+`<div class="g2" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin-bottom:18px"><label for="f-q">Search<input id="f-q" data-live type="search" placeholder="Name or mobile" value="${esc(F['f-q']||'')}"></label>${sel('f-br','Partner',[['','All'],['direct','Direct / walk-in'],...S.brokers.filter(b=>!['Pending','Rejected'].includes(b.status)).map(b=>[b.id,b.name])],{live:1})}${sel('f-st','Status',[['','All'],...STAGES.map(s=>[s,s])],{live:1})}${sel('f-ac','Activity',[['','All'],['a','Active'],['d','Inactive']],{live:1})}</div>`+tbl(['Client','Site','Credited partner','Lock','Visits','Last visit','Activity','Status'],R.map(({d,c,i})=>[open(d,c.name)+`<small style="white-space:nowrap">${fm(c.mobile)}</small>`,pname(d.projectId),esc(bname(S,d.booking?d.booking.brokerId:i.lk.brokerId)),d.booking?.state==='confirmed'?'Fixed by booking':lockTxt(i),i.vs.length,fd(i.last),actPill(i),stagePill(d)]),'No clients match these filters.')}
+function vVisits(){const V=[...S.visits].sort((a,b)=>b.day-a.day||b.seq-a.seq);return head('Visit log','Every site visit, with who came along and who got the credit.')+tbl(['Date','Client','Site and area','Came with','Credited to','Logged by'],V.map(v=>{const d=getDeal(S,v.clientId,v.projectId);return[fd(v.day),open(d,cl(v.clientId).name),`${pname(v.projectId)}<small>${esc(v.area)}</small>`,v.brought?esc(bname(S,v.brought)):'Nobody',esc(bname(S,v.credited))+(v.conflict?' <span class="pill r">Conflict</span>':''),esc(v.guide)]}),'No visits yet.')}
+function vConf(){const V=S.visits.filter(v=>v.conflict).sort((a,b)=>b.day-a.day||b.seq-a.seq),D=duplicates(S);
+  return head('Conflicts','Cases where a second channel partner brought a locked client, and clients who may be the same person.')+`<h2 style="margin-bottom:8px">Partner conflicts</h2>`+tbl(['Date','Client','Brought by','Credit stays with','Site'],V.map(v=>[fd(v.day),open(getDeal(S,v.clientId,v.projectId),cl(v.clientId).name),esc(bname(S,v.brought)),`<b>${esc(bname(S,v.credited))}</b>`,pname(v.projectId)]),'No partner conflicts.')+`<h2 style="margin:34px 0 8px">Possible duplicates</h2>${msg()}`+tbl(['Earlier client','Later client','Why','Action'],D.map(x=>[`<b>${esc(x.keep.name)}</b><small>${fm(x.keep.mobile)}</small>`,`<b>${esc(x.dup.name)}</b><small>${fm(x.dup.mobile)}</small>`,x.why,`<div class="row">${btn('merge','Merge','',`data-a="${x.keep.id}" data-b="${x.dup.id}"`)}${btn('notdup','Not the same','alt',`data-a="${x.keep.id}" data-b="${x.dup.id}"`)}</div>`]),'No possible duplicates.')+'<p class="hint" style="margin-top:12px">Merging keeps the earlier client’s partner lock.</p>'}
+const perfRows=()=>perf(S,{from:F['p-r']&&F['p-r']!=='0'?today()-Number(F['p-r']):-1e9,project:F['p-p']||''}),pct=(a,b)=>b?Math.round(a/b*100)+'%':'–';
+function vPerf(){return head('Partner performance','Conversion is confirmed bookings divided by clients credited. Periods use the client’s first visit date, so recent clients may still book.',btn('csv','Copy as CSV','alt','id="csv"'))+`<div class="g2" style="max-width:560px;margin-bottom:18px">${sel('p-r','First visit in',[['0','All time'],['30','Last 30 days'],['90','Last 90 days'],['180','Last 180 days']],{live:1})}${sel('p-p','Site',[['','All sites'],...PROJECTS.map(p=>[p.id,p.name])],{live:1})}</div>`+tbl(['Partner','Clients credited','Visits','Came back','Bookings','Conversion','Still open','Conflicts','Last visit'],perfRows().map(p=>[`<b>${esc(p.name)}</b><small>${esc(p.firm)}</small>`,p.clients,p.visits,pct(p.re,p.clients),`<b>${p.booked}</b>`,`<b>${pct(p.booked,p.clients)}</b><small>${p.booked} of ${p.clients}</small>`,p.open,p.conflicts,p.last==null?'–':fd(p.last)]),'')}
+function vP2(){const s=[['Ad enquiry','Rahul fills in a Meta lead form for Sobti Sapphire. The CRM saves the campaign and his consent.'],['Bot calls','The AI assistant calls him within minutes and speaks Hindi or English.'],['Qualified','3 BHK, ₹60–70 lakh, wants to buy within three months.'],['Visit booked','He chooses Saturday at 11 am and gets a confirmation.'],['Guide is ready','He appears in Arjun’s visit list. The phase 1 rules take over when he arrives.']];
+  return head('Ad enquiries, called and followed up','<b>Proposed for phase 2. Not part of phase 1.</b> This is an example of one enquiry’s journey.')+`<ol class="steps">${s.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join('')}</ol><div class="two"><section class="sec"><h2>What the bot would save</h2><dl>${[['Interest','High'],['Unit','3 BHK apartment'],['Budget','₹60–70 lakh'],['Timeline','Within three months'],['Already with a channel partner','No'],['Next step','Site visit, Saturday 11 am']].map(([a,b])=>`<div class="hb" style="grid-template-columns:11em 1fr"><dt style="color:var(--mute)">${a}</dt><dd><b>${b}</b></dd></div>`).join('')}</dl></section>
+  <section class="sec"><h2>To agree before phase 2 starts</h2><ul style="padding-left:20px;display:grid;gap:9px"><li>Who gets the credit when an ad enquiry later visits with a channel partner</li><li>Registration of Sobti’s calling numbers with the telecom provider</li><li>Consent wording on the ad forms, since follow-up calls are time-limited</li><li>Approved answers on price, possession and availability</li></ul></section></div>`}
+
+function render(){
+  const v=view(),top=v.startsWith('admin')?'admin':v,f=document.activeElement?.id,ss=f&&document.activeElement.selectionStart,opened=[...document.querySelectorAll('details[open] summary')].map(x=>x.textContent);
+  $('#clock').textContent='Demo date: '+fd(today())+(S.offset?` (${S.offset} days ahead)`:'');
+  $('#shell').classList.toggle('adm',top==='admin');$('#nav').innerHTML=Object.entries(VIEWS).map(([k,t])=>`<a href="#${k}" ${k===top?'aria-current="page"':''}>${t.replace(' registration','<span class="long">&nbsp;registration</span>')}</a>`).join('');
+  const bad={'admin-partners':S.brokers.filter(b=>b.status==='Pending').length,'admin-conflicts':duplicates(S).length};
+  const sl=$('.sub .w')?.scrollLeft||0;
+  $('#sub').innerHTML=top==='admin'?`<div class="sub"><div class="w scroll">${Object.entries(SUBS).map(([k,t])=>`<a href="#${k}" ${k===v?'aria-current="page"':''}>${t}${bad[k]?`<i>${bad[k]}</i>`:''}</a>`).join('')}</div></div>`:'';if($('.sub .w'))$('.sub .w').scrollLeft=sl;
+  const d=S.deals.find(x=>x.id===U.adeal);
+  $('#app').innerHTML=v==='register'?vRegister():v==='guide'?vGuide():d?`<p style="margin-bottom:14px">${btn('aback','Back','alt','id="ab"')}</p>`+detail(d,'Admin'):({admin:vDash,'admin-partners':vBrokers,'admin-clients':vClients,'admin-visits':vVisits,'admin-conflicts':vConf,'admin-performance':vPerf,'admin-phase2':vP2})[v]();
+  document.querySelectorAll('summary').forEach(x=>{if(opened.includes(x.textContent))x.parentNode.open=true});
+  if(f){const e=document.getElementById(f);if(e){e.focus({preventScroll:true});try{if(ss!=null)e.setSelectionRange(ss,ss)}catch{}}}
+}
+const toast=t=>{$('#toast').textContent=t;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',5000)};
+const clear=(...p)=>{for(const k in F)if(p.some(x=>k.startsWith(x)))delete F[k]};
+const go=()=>{save();render()},top0=()=>scrollTo(0,0);
+function look(){const m=norm(F['g-mob']);if(!m)fail('Enter a valid 10-digit Indian mobile number.');const c=findClient(S,m);clear('v-');F['v-name']=c?c.name:'';U.look={mobile:m,clientId:c?.id};U.otp=null;U.same=false;U.screen='visit'}
+const FORMS={
+  register(){const b=addBroker(S,{name:F['r-name'],firm:F['r-firm'],mobile:F['r-mobile'],rera:F['r-rera'],pan:F['r-pan'],doc:$('#r-doc').files[0]?.name,agree:F['r-agree']},now());clear('r-');U.done=b.name;top0()},
+  look(){look();top0()},
+  visit(){const g=guide(),c=cl(U.look.clientId);if(F['v-brok']===undefined&&$('#v-brok').value==='?'||F['v-brok']==='?')fail('Choose the channel partner, or Direct / walk-in.');if(!c&&!U.otp?.ok&&!F['v-skip'])fail('Verify the number, or tick that SMS isn’t working.');
+    const day=un(F['v-day']??iso(today()));if(c&&!F['v-again']&&visitsOf(S,c.id,g.project).some(x=>x.day===day)){U.same=true;fail(`A visit on ${fd(day)} is already saved for ${c.name}. If they came twice that day, tick the second visit box and save again.`)}
+    const r=registerVisit(S,{again:!!F['v-again'],note:F['v-note'],mobile:U.look.mobile,name:F['v-name'],alt:F['v-alt'],projectId:g.project,area:F['v-area'],day,brought:F['v-brok']||null,consent:F['v-consent'],verified:!!U.otp?.ok,who:g.name,role:'Guide'},now());
+    clear('v-','g-','c-','s-');U.deal=r.deal.id;U.screen='client';U.look=null;U.msg={ok:1,t:r.conflict?`Visit saved. ${bname(S,r.visit.brought)} came today, but the credit stays with ${bname(S,r.visit.credited)} until ${fd(r.lock.end)}.`:r.newLock?`Visit saved. Locked to ${bname(S,r.lock.brokerId)} until ${fd(r.lock.end)}.`:`Visit saved. Credit stays with ${bname(S,r.lock.brokerId)}.`};top0();return true},
+  stage(id,who,role){const d=S.deals.find(x=>x.id===id),s=F['s-stage']??d.stage;setStage(S,id,{stage:s,followUp:un(F['s-follow']??iso(d.followUp??today()+1)),lost:F['s-lost']??d.lost,unit:F['s-unit'],value:Number(F['s-value'])},now(),who,role);clear('s-');toast('Status saved')},
+  remark(id,who,role){remark(S,id,F['s-rem'],now(),who,role);delete F['s-rem'];toast('Remark added')},
+  override(id){const d=S.deals.find(x=>x.id===id);overrideLock(S,id,F['a-brok']??lastLock(S,d.clientId,d.projectId).brokerId,F['a-reason'],now());clear('a-');toast('Partner changed and recorded in the history')},
+  edit(id,who,role){const d=S.deals.find(x=>x.id===id),c=cl(d.clientId),g=(k,o)=>F['c-'+k]??o;editClient(S,id,{name:g('name',c.name),alt:g('alt',c.altClaim),unit:g('unit',d.need?.unit),budget:g('budget',d.need?.budget),when:g('when',d.need?.when)},now(),who,role);clear('c-');toast('Client details saved')},
+  late(id){const d=S.deals.find(x=>x.id===id),c=cl(d.clientId),day=un(F['a-vday']);if(!F['a-vagain']&&visitsOf(S,c.id,d.projectId).some(x=>x.day===day)){U.same=true;fail(`A visit on ${fd(day)} is already saved. If they came twice that day, tick the second visit box and save again.`)}
+    const r=registerVisit(S,{mobile:c.mobile,name:c.name,projectId:d.projectId,area:F['a-varea'],day,brought:F['a-vbrok']||null,again:!!F['a-vagain'],reason:F['a-vreason'],dateText:Number.isInteger(day)?fd(day):'',who:'Admin',role:'Admin'},now());clear('a-');U.same=false;toast(`Visit added. Credit: ${bname(S,r.visit.credited)}.`)},
+  undo(id){undoBooking(S,id,F['a-undo'],now());clear('a-','s-');toast('Booking removed')},
+  mobile(id){const d=S.deals.find(x=>x.id===id);changeMobile(S,d.clientId,F['a-mob'],d.projectId,now());clear('a-');toast('Mobile number changed')}};
+const ACTS={
+  skip(e){S.offset+=Number(e.n);clear('v-day','s-follow');toast(`The date is now ${fd(today())}`)},
+  reset(){S=seed(real());F={};U={guide:'g1',screen:'home',msg:null,look:null,deal:null,otp:null,done:null};toast('Sample data restored')},
+  regagain(){U.done=null},gswitch(){U.guide=U.guide==='g1'?'g2':'g1';clear('g-')},ghome(){U.screen='home';U.look=null;clear('v-','c-','s-')},
+  try(e){U.guide='g1';clear('c-','s-');F['g-mob']=e.m;look();if(innerWidth<861)top0()},
+  gopen(e){clear('c-','s-');U.deal=e.id;U.screen='client';top0()},aopen(e){U.same=false;clear('c-','s-','a-');U.adeal=e.id;top0()},aback(){U.adeal=null;clear('c-','s-','a-')},
+  otpsend(){U.otp={code:String(1000+Math.floor(Math.random()*9000))}},otpcheck(){if((F['v-otp']||'').trim()!==U.otp.code)fail('That code doesn’t match.');U.otp.ok=true},
+  bstat(e){const b=S.brokers.find(x=>x.id===e.id);b.status=e.s;toast(`${b.name}: ${e.s.toLowerCase()}`)},
+  merge(e){mergeClients(S,e.a,e.b,now());toast('Clients merged. The earlier lock applies.')},notdup(e){S.notDup.push([e.a,e.b].sort().join())},
+  csv(){const q=x=>{x=String(x);if(/^[=+\-@]/.test(x))x="'"+x;return'"'+x.replace(/"/g,'""')+'"'},t=[['Partner','Firm','Clients credited','Visits','Came back %','Bookings','Conversion %','Still open','Conflicts','Last visit'],...perfRows().map(p=>[p.name,p.firm,p.clients,p.visits,p.clients?Math.round(p.re/p.clients*100):'',p.booked,p.clients?Math.round(p.booked/p.clients*100):'',p.open,p.conflicts,p.last==null?'':iso(p.last)])].map(r=>r.map(q).join(',')).join('\n');navigator.clipboard?.writeText(t).then(()=>toast('Copied. Paste it into Excel or Google Sheets.'),()=>toast('Copying was blocked by the browser.'))}};
+function run(fn){U.msg=null;const keep=JSON.stringify(S);let ok=false;try{fn();ok=true}catch(e){S=JSON.parse(keep);U.msg={t:e.message}}go();if(!ok)document.querySelector('.err')?.scrollIntoView({block:'nearest'})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)run(()=>ACTS[b.dataset.act](b.dataset))});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target.dataset.form,A=view().startsWith('admin');run(()=>FORMS[f](A?U.adeal:U.deal,A?'Admin':guide().name,A?'Admin':'Guide'))});
+const take=e=>{const t=e.target;if(!t.id||t.type==='file')return;F[t.id]=t.type==='checkbox'?t.checked:t.value};
+document.addEventListener('input',e=>{take(e);if(e.target.dataset.live!==undefined&&!e.isComposing){U.msg=null;render()}});
+document.addEventListener('change',take);
+addEventListener('hashchange',()=>{U.msg=null;U.adeal=null;U.done=null;clear('c-','s-','a-');render();top0()});
+window.claude?.hot?.snapshot(()=>({F:Object.fromEntries(Object.entries(F).filter(([k])=>!/pan|otp/.test(k))),U:{...U,otp:null,msg:null}}));
+const start=d=>{if(d?.F){F=d.F;U={...U,...d.U}}render()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+render();
+}
+</script>
+</body>
+</html>
