@@ -8,7 +8,7 @@ A clickable, single-file prototype of a real-estate **channel-partner CRM** for 
 
 No build step, no dependencies, no server required.
 
-1. Open [sobti-crm-prototype.html](sobti-crm-prototype.html) directly in any modern browser (double-click, or drag it into a browser window).
+1. Open [index.html](index.html) directly in any modern browser (double-click, or drag it into a browser window).
 2. Use the top navigation to switch between the three roles.
 3. Use the **demo clock** bar at the top to move the date forward (+1 / +10 / +30 days) and watch locks and active status change. **Reset** restores the starting sample data.
 
@@ -43,7 +43,7 @@ This is a static site, so no build command or framework is needed.
 1. Push this folder to a GitHub/GitLab/Bitbucket repo.
 2. In Vercel, **Add New → Project** and import the repo.
 3. Leave **Framework Preset** as *Other*, and leave Build Command / Output Directory empty.
-4. Deploy. The included `vercel.json` serves the prototype at the root URL (`/`).
+4. Deploy. Because the prototype is named `index.html`, Vercel serves it at the root URL (`/`) with zero configuration.
 
 **Option B — Vercel CLI**
 
@@ -55,21 +55,13 @@ vercel --prod   # production deployment
 
 Run the command from inside this folder.
 
-### How it's wired
-
-[vercel.json](vercel.json) does two things:
-
-- **`rewrites`** maps `/` to `/sobti-crm-prototype.html`, so visitors land on the prototype without needing to know the file name. (The file is still directly reachable at `/sobti-crm-prototype.html` too.)
-- **`cleanUrls`** lets the file be opened without the `.html` extension.
-
-No other configuration is required — Vercel serves the HTML file as-is. If you'd rather not keep a rewrite, you can instead rename the file to `index.html` and delete `vercel.json`.
+No `vercel.json` or build configuration is required — Vercel automatically serves `index.html` at the root of a static project.
 
 ## Project structure
 
 ```
 Shobit-Group-CRM/
-├── sobti-crm-prototype.html   # The entire prototype: markup, styles, and logic
-├── vercel.json                # Serves the prototype at the root URL on Vercel
+├── index.html    # The entire prototype: markup, styles, and logic
 ├── .gitignore
 └── README.md
 ```
