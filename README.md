@@ -34,11 +34,43 @@ The business logic lives in the `#engine` script as pure functions over a single
 - **Conflict detection** — if a different approved partner brings an already-locked client, the visit is recorded but credit stays with the original partner, and the conflict is flagged.
 - **Mobile normalisation** — Indian 10-digit numbers are validated and normalised to `+91…`, with support for an alternate number per client.
 
+## Deploy to Vercel
+
+This is a static site, so no build command or framework is needed.
+
+**Option A — Git integration (recommended)**
+
+1. Push this folder to a GitHub/GitLab/Bitbucket repo.
+2. In Vercel, **Add New → Project** and import the repo.
+3. Leave **Framework Preset** as *Other*, and leave Build Command / Output Directory empty.
+4. Deploy. The included `vercel.json` serves the prototype at the root URL (`/`).
+
+**Option B — Vercel CLI**
+
+```bash
+npm i -g vercel
+vercel          # preview deployment
+vercel --prod   # production deployment
+```
+
+Run the command from inside this folder.
+
+### How it's wired
+
+[vercel.json](vercel.json) does two things:
+
+- **`rewrites`** maps `/` to `/sobti-crm-prototype.html`, so visitors land on the prototype without needing to know the file name. (The file is still directly reachable at `/sobti-crm-prototype.html` too.)
+- **`cleanUrls`** lets the file be opened without the `.html` extension.
+
+No other configuration is required — Vercel serves the HTML file as-is. If you'd rather not keep a rewrite, you can instead rename the file to `index.html` and delete `vercel.json`.
+
 ## Project structure
 
 ```
 Shobit-Group-CRM/
 ├── sobti-crm-prototype.html   # The entire prototype: markup, styles, and logic
+├── vercel.json                # Serves the prototype at the root URL on Vercel
+├── .gitignore
 └── README.md
 ```
 
